@@ -1,0 +1,53 @@
+﻿@model IEnumerable<doanltw.Models.HOA.tb_AdminUser>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<h2>AdminUser</h2>
+
+<p>
+    @Html.ActionLink("Tạo mới Admin", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table" style="width: 100%; border-collapse: collapse; margin-bottom: 20px">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Username)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AdminUses)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Role)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreatedDate)
+        </th>
+        <th>Chức năng</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td style="padding: 10px 15px; border: 1px solid #ddd;">
+                @Html.DisplayFor(modelItem => item.Username)
+            </td>
+            <td style="padding: 10px 15px; border: 1px solid #ddd;">
+                @Html.DisplayFor(modelItem => item.AdminUses)
+            </td>
+            <td style="padding: 10px 15px; border: 1px solid #ddd;">
+                @Html.DisplayFor(modelItem => item.Role)
+            </td>
+            <td style="padding: 10px 15px; border: 1px solid #ddd;">
+                @Html.DisplayFor(modelItem => item.CreatedDate)
+            </td>
+            <td style="padding: 10px 15px; border: 1px solid #ddd;">
+                @Html.ActionLink("Sửa", "Edit", new { id = item.AdminId }) |
+                @Html.ActionLink("Chi tiết", "Details", new { id = item.AdminId }) |
+                @Html.ActionLink("Xóa", "Delete", new { id = item.AdminId })
+            </td>
+        </tr>
+    }
+
+</table>

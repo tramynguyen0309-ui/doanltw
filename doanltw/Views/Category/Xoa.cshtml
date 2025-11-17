@@ -1,0 +1,32 @@
+﻿@model doanltw.Models.HOA.tb_Category
+
+@{
+    ViewBag.Title = "Xoa";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+
+<h2>Xác nhận xóa </h2>
+@using (Html.BeginForm("xóa", "category", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class=" form-control">
+        @Html.DisplayNameFor(m => m.Id)
+        @Html.EditorFor(m => m.Id, new { htmlAtributes = new { IReadOnly = "readonly" } })
+
+    </div>
+
+    <div class=" form-control">
+        @Html.DisplayNameFor(m => m.Title)
+        @Html.EditorFor(m => m.Title)
+
+    </div>
+    <div class="form-control">
+        <input type="submit" value="xóa" />
+    </div>
+
+}
+@Html.ActionLink("Quay lại danh sách", "DanhSachDanhMuc", null, new { @class = "btn btn-success" })
+
+

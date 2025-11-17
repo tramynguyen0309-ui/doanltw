@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/mycss/mystyle.css" rel="stylesheet" />
+    <link href="~/Content/mycss/searchbox.css" rel="stylesheet" />
+    <link href="~/Content/mycss/footer.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <div id="navbar">
+        <div class="menu">
+            <div class="dropdown">
+                <a href="SanPham"><i class="fa-solid fa-bars"></i> Menu </a>
+                <div class="dropdown-content">
+                    <a href="Sanpham">Đang giảm giá</a>
+                    <a href="Sanpham">Hoa hồng trùm</a>
+                    <a href="Sanpham">Hoa gói riêng</a>
+                    <a href="Sanpham">Hoa sinh nhật </a>
+                    <a href="Sanpham">Hoa khai trương</a>
+                    <a href="Sanpham">Chậu lan hồ điệp</a>
+
+                </div>
+            </div>
+            <a href="KhuyenMai"><i class="fa-solid fa-percent"></i>  Khuyến mãi</a>
+        </div>
+
+        <div>
+            <a href="TrangChu"><i class="fa-solid fa-house-user"></i> Tiệm Hoa Tươi</a>
+        </div>
+
+        <div class="menu">
+            <a href="#">
+                <div class="search-box">
+                    <form>
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Tìm kiếm" />
+                    </form>
+                </div>
+            </a>
+            <a href="DonHang"><i class="fa-solid fa-truck"></i> Đơn hàng</a>
+            <a href="AboutUs"><i class="fa-solid fa-share-nodes"></i>  About Us</a>
+            @{
+
+                int? adminId = Session["AdminID"] as int?;
+
+                if (Session["Username"] != null)
+                {
+
+                    @Html.ActionLink(
+                        "Xin chào, " + Session["Username"],
+                        "Details",
+                        "AdminUser",
+                        new { id = adminId },
+                        new { @class = "user-profile-link" }
+                    )
+
+
+                    @Html.ActionLink("Đăng xuất", "Logout", "LoginRegister", null, new { @class = "btn-logout" })
+                }
+                else
+                {
+                    @Html.ActionLink("Đăng nhập", "Index", "LoginRegister", null, new { @class = "" })
+                }
+            }
+        </div>
+    </div>
+    @if (Session["RoleUser"] != null && Session["RoleUser"].ToString().ToLower() == "admin")
+    {
+        <div style="background-color: #f1f1f1; padding: 10px; text-align: center; border-bottom: 2px solid #ccc;">
+            <span style="font-weight: bold; margin-right: 15px; color: #333;">QUẢN LÝ HỆ THỐNG:</span>
+
+            @* 1. Link Quản lý Tài khoản Admin/User *@
+            @Html.ActionLink("Quản lý ADMIN", "Index", "AdminUser", null, new { @style = "margin: 0 10px; text-decoration: none; color: #007bff; font-weight: bold;" })
+
+            @* 2. Link Quản lý Sale *@
+            @Html.ActionLink("Quản lý SALE", "Index", "Sale", null, new { @style = "margin: 0 10px; text-decoration: none; color: #007bff; font-weight: bold;" })
+
+        </div>
+    }
+
+
+
+    <div id="div-content">
+        <div class="promotion-bar">
+            <marquee class="promotion-text" behavior="scroll" direction="left" scrollamount="8">
+                <i class="fas fa-truck"></i> MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC cho đơn hàng từ 250.000đ!
+                <i class="fas fa-star"></i> ĐỪNG BỎ LỠ CƠ HỘI  HAY VỚI GIÁ TỐT NHẤT HÔM NAY!
+                <i class="fa-solid fa-face-smile-wink"></i> Hoa tươi, giảm giá hấp dẫn! Mua ngay kẻo lỡ!
+                <i class="fas fa-tag"></i> Ưu đãi đặc biệt chỉ trong hôm nay!
+            </marquee>
+        </div>
+        @RenderBody()
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <h3> Tiệm Hoa Tươi  </h3>
+                    <p>
+                        Chuyên cung cấp các loại hoa tươi cao cấp, hoa bó, hoa giỏ, hoa sự kiện –
+                        mang đến hương sắc và thông điệp yêu thương cho mọi dịp đặc biệt.
+                    </p>
+                </div>
+                <br>
+                <div class="footer-about">
+                    <h3>CHĂM SÓC KHÁCH HÀNG</h3>
+                    <p>
+                        Giới Thiệu
+                        <br>
+                        Liên Hệ
+                        <br>
+                        Chính Sách Vận Chuyển
+                        <br>
+                        Câu Hỏi Thường Gặp
+                        <br>
+                        Hình Thức Thanh Toán
+                        <br>
+                        Bảo Mật Thông Tin
+                        <br>
+                        Chính Sách Hoàn Tiền
+                        <br>
+                        Xử Lý Khiếu Nại
+                        <br>
+                        Tại Sao Nên Chọn Tiệm hoa tươi
+                        <br>
+                        Blog
+                        <br>
+                    </p>
+                </div>
+                <br>
+                <div class="footer-about">
+                    <h3>Tiệm hoa tươi </h3>
+                    <p>
+                        Cửa hàng chính: Đường Sư Vạn Hạnh, Quận 10, TP.HCM
+                        <br>
+                        Cửa Hàng TP.HCM: 225/3 Nguyễn Đình Chiểu, Phường Bàn Cờ, TP.HCM
+                        <br>
+                        Chi nhánh Hà Nội: 34B Lý Nam Đế, Hoàn Kiếm, Hà Nội
+                        <br>
+                    </p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Liên hệ</h4>
+                    <p><b><i class="fa-solid fa-phone"></i> Điện thoại:</b> 0345 399 593</p>
+                    <p><b><i class="fa-solid fa-envelope"></i> Email:</b> Hoatuoi@gmail.com</p>
+                    <p><b><i class="fa-solid fa-globe"></i> Website:</b> <a href="https://huflit.edu.vn" target="_blank">huflit.edu.vn</a></p>
+                    <p><b><i class="fa-solid fa-location-dot"></i> Địa chỉ:</b> Đường Sư Vạn Hạnh, Quận 10, TP.HCM</p>
+                </div>
+                <br>
+                <div class="footer-map">
+                    <h4>Vị trí của chúng tôi</h4>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.453933756152!2d106.6647379012723!3d10.776503259148967!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752ec8c56b7c9f%3A0x8c2c9b3f35cbd51a!2zU8O5IFbhuqFuIEjhuqFu!5e0!3m2!1svi!2s!4v1678512345678"
+                            width="300" height="200" style="border:0;" allowfullscreen loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p> 2025 Tiệm Hoa Tươi  | Thiết kế bởi <b>Trà My</b> 💖</p>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>

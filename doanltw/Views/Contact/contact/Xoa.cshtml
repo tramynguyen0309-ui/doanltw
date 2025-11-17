@@ -1,0 +1,50 @@
+﻿@model doanltw.Models.HOA.tb_Contact
+
+@{
+    ViewBag.Title = "Xoa";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+@using (Html.BeginForm("Xoa", "Contact", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Id)
+
+<div style="max-width: 600px; margin: 30px auto; padding: 20px; border: 1px solid #ccc;">
+
+    <h2 style="color: #dc3545;">Xác nhận Xóa Yêu cầu Liên hệ</h2>
+
+    <div style="color: #856404; background-color: #fff3cd; border: 1px solid #ffeeba; padding: 10px; margin-bottom: 20px; border-radius: 4px;">
+        <strong>Cảnh báo!</strong> Bạn có chắc chắn muốn xóa yêu cầu liên hệ này của khách hàng **@Html.DisplayFor(m => m.Name)** không?
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+
+        <tr>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: right; width: 30%;">
+                @Html.DisplayNameFor(m => m.Name)
+            </th>
+            <td style="border: 1px solid #ccc; padding: 8px;">
+                @Html.DisplayFor(m => m.Name)
+            </td>
+        </tr>
+
+        <tr>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: right;">
+                @Html.DisplayNameFor(m => m.Email)
+            </th>
+            <tdM    style="border: 1px solid #ccc; padding: 8px;">
+                @Html.DisplayFor(m => m.Email)
+            </tdM>
+        </tr>
+    </table>
+    <div style="text-align:center; padding-top: 10px;">
+        <input type="submit" value="Xác nhận Xóa" style="color: #fff; background-color: #dc3545; border-color: #dc3545; padding: 8px 15px; border-radius: 4px; cursor: pointer; border: none; font-weight: bold;" />
+        @Html.ActionLink("Hủy bỏ", "Index", null, new { @class = "btn btn-default" })
+    </div>
+    @Html.ActionLink("<< Quay lại danh sách", "Index", null, new { @class = "btn btn-default" })
+
+</div>
+
+
+}

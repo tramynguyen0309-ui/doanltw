@@ -1,0 +1,85 @@
+﻿@model doanltw.Models.HOA.tb_Sale
+
+@{
+    ViewBag.Title = "Sua";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<div style="max-width: 600px; margin: 30px auto; background-color: #f8f9fa; padding: 20px 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); border: 1px solid #e9ecef;">
+
+    <h2>Chỉnh sửa Chương trình Sale</h2>
+
+    @using (Html.BeginForm("Sua", "Sale", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+            <tr>
+                <th style="background-color: #e9ecef; border: 1px solid #dee2e6; padding: 8px; text-align: right; width: 30%;">
+                    @Html.DisplayNameFor(m => m.Id)
+                </th>
+                <td style="border: 1px solid #dee2e6; padding: 8px;">
+                    @Html.EditorFor(m => m.Id, new { htmlAttributes = new { @class = "form-control" } })
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="color:red; border: none; padding: 0 8px;">@Html.ValidationMessageFor(m => m.Id)</td>
+            </tr>
+            <tr>
+                <th style="background-color: #e9ecef; border: 1px solid #dee2e6; padding: 8px; text-align: right; width: 30%;">
+                    @Html.DisplayNameFor(m => m.Title)
+                </th>
+                <td style="border: 1px solid #dee2e6; padding: 8px;">
+                    @Html.EditorFor(m => m.Title, new { htmlAttributes = new { @class = "form-control" } })
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="color:red; border: none; padding: 0 8px;">@Html.ValidationMessageFor(m => m.Title)</td>
+            </tr>
+            <tr>
+                <th style="background-color: #e9ecef; border: 1px solid #dee2e6; padding: 8px; text-align: right;">
+                    @Html.DisplayNameFor(m => m.Description)
+                </th>
+                <td style="border: 1px solid #dee2e6; padding: 8px;">
+                    @Html.EditorFor(m => m.Description, new { htmlAttributes = new { @class = "form-control" } })
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="color:red; border: none; padding: 0 8px;">@Html.ValidationMessageFor(m => m.Description)</td>
+            </tr>
+
+            <tr>
+                <th style="background-color: #e9ecef; border: 1px solid #dee2e6; padding: 8px; text-align: right;">
+                    @Html.DisplayNameFor(m => m.Detail)
+                </th>
+                <td style="border: 1px solid #dee2e6; padding: 8px;">
+                    @Html.TextAreaFor(m => m.Detail, 5, 80, new { @class = "form-control" })
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="color:red; border: none; padding: 0 8px;">@Html.ValidationMessageFor(m => m.Detail)</td>
+            </tr>
+
+            <tr>
+                <th style="background-color: #e9ecef; border: 1px solid #dee2e6; padding: 8px; text-align: right;">
+                    @Html.DisplayNameFor(m => m.Quantity)
+                </th>
+                <td style="border: 1px solid #dee2e6; padding: 8px;">
+                    @Html.EditorFor(m => m.Quantity, new { htmlAttributes = new { @class = "form-control" } })
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="color:red; border: none; padding: 0 8px;">@Html.ValidationMessageFor(m => m.Quantity)</td>
+            </tr>
+
+            <tr>
+                <td colspan="2" style="text-align:center; padding-top: 20px; border: none;">
+                    <input type="submit" value="Lưu Thay Đổi" class="btn btn-primary" />
+                    @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-default" })
+                </td>
+            </tr>
+
+        </table>
+    }
+
+</div>

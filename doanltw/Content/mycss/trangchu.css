@@ -1,0 +1,145 @@
+﻿body {
+}
+.intro-section {
+    display: flex;
+    align-items: center;
+    background: #fff0f5;
+    color:black;
+    border-radius: 12px;
+    padding: 40px;
+    margin-top: 20px;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+#intro-text {
+    flex: 1;
+}
+
+#intro-text h1 {
+        font-size: 36px;
+        color: black;
+        margin-bottom: 15px
+    }
+
+#intro-text h3 {
+        font-size: 22px;
+        color:black;
+        margin-bottom: 15px
+    }
+
+#intro-text p {
+        font-size: 16px;
+        color: black;
+        margin-bottom: 20px
+    }
+.-img img {
+    width: 300px;
+    border-radius: 12px;
+}
+.btn-main {
+    display: inline-block;
+    font-weight: bold;
+    background: #e91e63;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-main:hover {
+        background: #d63384;
+    }
+
+.video-section {
+    max-width: 800px;
+    margin: 40px auto;
+    text-align: center;
+}
+.video-section h2 {
+        color: #d63384;
+        margin-bottom: 20px;
+    }
+
+.more-btn {
+    text-align: center;
+    margin-top: 30px;
+}
+.online-order-section {
+    max-width: 950px;
+    margin: 60px auto;
+    background: linear-gradient(to bottom right, #fff0f5, #ffe4ec);
+    border-radius: 16px;
+    padding: 40px 30px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    line-height: 1.7;
+    color: #333;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.online-order-title {
+    text-align: center;
+    color: #d63384;
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+.online-order-intro {
+    text-align: center;
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+.online-order-section h2 {
+    color: #c2185b;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+.online-order-section p {
+    margin-bottom: 10px;
+}
+
+.category-section,
+.reason-section,
+.commit-section {
+    margin-top: 35px;
+    background: #fff;
+    border-left: 5px solid #d63384;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+    .category-list,
+    .reason-section ul,
+    .commit-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+        .category-list li,
+        .reason-section li,
+        .commit-section li {
+            background: #fffafc;
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+            .category-list li:hover,
+            .reason-section li:hover,
+            .commit-section li:hover {
+                transform: translateX(5px);
+                background-color: #ffe8f1;
+            }
+
+.hotline-text {
+    text-align: center;
+    font-weight: bold;
+    color: #b4004e;
+    margin-top: 15px;
+}
+

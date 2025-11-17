@@ -1,0 +1,127 @@
+﻿body {
+    background-color: #f8f8f8;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.aboutus-container {
+    padding: 40px 20px;
+}
+
+.about-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+
+.about-info {
+    flex: 1;
+    background: #fffaf0;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+    .about-info h2, .about-info h3 {
+        color: #d63384;
+        margin-bottom: 15px;
+    }
+
+
+.contact-section {
+    flex: 1;
+    background: pink; 
+    color: #000000;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+    .contact-section h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: white;
+    }
+
+.shop-info p {
+    margin-bottom: 10px;
+}
+
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+    }
+
+    .contact-form button {
+        background: #d63384;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-size: 16px;
+        padding: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .contact-form button:hover {
+            background: #f8f8f8;
+        }
+
+@media (max-width: 900px) {
+    .about-wrapper {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .about-info, .contact-section {
+        flex: none; 
+        width: 100%;
+        max-width: 600px; 
+        margin: 0 auto;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .aboutus-container {
+        padding: 20px 10px;
+    }
+
+    .about-info, .contact-section {
+        padding: 20px;
+        border-radius: 8px; 
+    }
+
+        .about-info h2 {
+            font-size: 1.5em;
+        }
+
+        .about-info p, .shop-info p {
+            font-size: 0.95em; 
+        }
+
+        .contact-section h1 {
+            font-size: 1.8em; 
+        }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form button {
+        padding: 8px 10px; 
+        font-size: 14px;
+    }
+}

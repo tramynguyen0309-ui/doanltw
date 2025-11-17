@@ -1,0 +1,45 @@
+﻿body {
+}
+.footer {
+    background-color: #8b0b0b;
+    padding: 40px 0 10px 0;
+    color: #ffffff;
+    border-top: 2px solid #ff8ac6;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr) ; 
+    max-width: 1000px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.footer-about h3 {
+    color: #d63384;
+    margin-bottom: 10px;
+}
+
+.footer-contact h4,
+.footer-map h4 {
+    color: #d63384;
+    margin-bottom: 10px;
+}
+
+.footer-contact a {
+    color: #d63384;
+    text-decoration: none;
+}
+
+    .footer-contact a:hover {
+        text-decoration: underline;
+    }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 15px;
+    border-top: 1px solid #ff8ac6;
+    font-size: 14px;
+    color: #ffffff;
+}

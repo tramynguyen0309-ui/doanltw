@@ -1,0 +1,68 @@
+﻿@model doanltw.Models.HOA.tb_Sale
+
+@{
+    ViewBag.Title = "ChiTiet";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<div style="max-width: 600px; margin: 30px auto; background-color: #f8f9fa; padding: 20px 30px; border-radius: 8px;  border: 1px solid #e9ecef;">
+
+    <h2 style="color: #dc3545;">Chi tiết Chương trình Sale</h2>
+
+    @using (Html.BeginForm("Chitiet", "Sale", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+    <tr>
+        <th style="background-color: #e9ecef; border: 1px solid #dee2e6; padding: 8px; text-align :center;">
+            @Html.DisplayNameFor(m => m.Id)
+        </th>
+        <td style="border: 1px solid #dee2e6; padding: 8px;">
+            @Html.DisplayFor(m => m.Id)
+        </td>
+    </tr>
+    <tr>
+        <th style="background-color: #e9ecef; border: 1px solid #dee2e6; padding: 8px; text-align :center;">
+            @Html.DisplayNameFor(m => m.Title)
+        </th>
+        <td style="border: 1px solid #dee2e6; padding: 8px;">
+            @Html.DisplayFor(m => m.Title)
+        </td>
+    </tr>
+
+    <tr>
+        <th style="background-color: #e9ecef; border: 1px solid #dee2e6; padding: 8px; text-align:center;">
+            @Html.DisplayNameFor(m => m.Quantity)
+        </th>
+        <td style="border: 1px solid #dee2e6; padding: 8px;">
+            @Html.DisplayFor(m => m.Quantity)
+        </td>
+    </tr>
+    <tr>
+        <th style="background-color: #e9ecef; border: 1px solid #dee2e6; padding: 8px; text-align :center; width: 30%;">
+            @Html.DisplayNameFor(m => m.Description)
+        </th>
+        <td style="border: 1px solid #dee2e6; padding: 8px;">
+            @Html.DisplayNameFor(m => m.Description)
+            @Html.DisplayFor(m => m.Description)
+        </td>
+    </tr>
+
+    <tr>
+        <th style="background-color: #e9ecef; border: 1px solid #dee2e6; padding: 8px; text-align:center;">
+            @Html.DisplayNameFor(m => m.Detail)
+        </th>
+        <td style="border: 1px solid #dee2e6; padding: 8px;">
+            @Html.DisplayFor(m => m.Detail)
+        </td>
+    </tr>
+
+
+
+</table>
+        @Html.ActionLink("<< Quay lại danh sách", "Index", null, new { @class = "btn btn-default" })
+    }
+
+</div>
+

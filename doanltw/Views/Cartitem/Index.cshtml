@@ -1,0 +1,77 @@
+﻿@model List<doanltw.Models.HOA.CartItem>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<h2 style="text-align: center; margin-top: 20px;">Giỏ hàng của bạn</h2>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table " style="width: 80%; margin: 20px auto;">
+        <thead>
+            <tr>
+                <th style="width: 10%;">Ảnh</th>
+                <th style="width: 30%;">Tên sản phẩm</th>
+                <th style="width: 15%;">Đơn giá</th>
+                <th style="width: 15%;">Số lượng</th>
+                <th style="width: 15%;">Thành tiền</th>
+                <th style="width: 15%;">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        
+                        <img src="@Url.Content(item.ImagePath)" alt="@item.ProductName" style="width: 80px; height: auto;" />
+                    </td>
+                    <td>@item.ProductName</td>
+                    <td>@string.Format("{0:N0}₫", item.Price)</td>
+                    <td>
+                    
+                        @using (Html.BeginForm("UpdateQuantity", "Cart", FormMethod.Post))
+                        {
+                            @Html.Hidden("productId", item.ProductId)
+                            <input type="number"
+                                   name="newQuantity"
+                                   value="@item.Quantity"
+                                   min="1"
+                                   style="width: 60px;"
+                                   onchange="this.form.submit()" />
+                        }
+                    </td>
+                    <td>@string.Format("{0:N0}₫", item.Total)</td>
+                    <td>
+                  
+                        @Html.ActionLink("Xóa", "RemoveItem", new { productId = item.ProductId }, new { @class = "btn btn-sm btn-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            @{
+                decimal grandTotal = Model.Sum(item => item.Total);
+            }
+            <tr>
+                <td colspan="4" style="text-align: right; font-weight: bold; font-size: 1.2em;">TỔNG TIỀN:</td>
+                <td colspan="2" style="font-weight: bold; font-size: 1.2em; color: red;">@string.Format("{0:N0}₫", grandTotal)</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div style="text-align: center; margin-top: 30px;">
+        @Html.ActionLink("Tiếp tục mua hàng", "Index", "Home", null, new { @class = "btn btn-info" })
+        @Html.ActionLink("THANH TOÁN", "Checkout", "Cart", null, new { @class = "btn btn-success" })
+    </div>
+}
+else
+{
+    <p style="text-align: center; margin-top: 50px; font-size: 1.2em; color: #777;">Giỏ hàng của bạn hiện đang trống!</p>
+    <div style="text-align: center; margin-top: 20px;">
+        @Html.ActionLink("Quay lại Trang chủ", "Index", "Home", null, new { @class = "btn btn-primary" })
+    </div>
+}
+

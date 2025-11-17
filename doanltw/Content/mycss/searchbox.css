@@ -1,0 +1,32 @@
+﻿.search-box {
+    background-color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    width: 300px;
+}
+
+    .search-box form {
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    .search-box .search-icon {
+        color: white;
+        margin-right: 8px;
+    }
+
+    .search-box input {
+        background: transparent;
+        border: none;
+        outline: none;
+        color: black;
+        font-size: 14px;
+        width: 100%;
+    }
+
+    .search-box input::placeholder {
+            color: grey;
+        }

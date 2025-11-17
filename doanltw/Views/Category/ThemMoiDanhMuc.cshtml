@@ -1,0 +1,40 @@
+﻿@model doanltw.Models.HOA.tb_Category
+
+@{
+    ViewBag.Title = "ThemMoiDanhMuc";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<h2>ThemMoiDanhMuc</h2>
+@using (Html.BeginForm("ThemMoiDanhMuc", "category", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(m => m.Id)
+            </th>
+            <td>
+                @Html.EditorFor(m => m.Id)
+                @Html.ValidationMessageFor(m => m.Id)
+            </td>
+        </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(m => m.Title)
+            </th>
+            <td>
+                @Html.EditorFor(m => m.Title)
+                @Html.ValidationMessageFor(m => m.Title)
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="Lưu" />
+
+            </td>
+    </table>
+    @Html.ActionLink("Quay lại danh sách", "DanhSachDanhMuc", null, new { @class = "btn btn-success" })
+}
+
+

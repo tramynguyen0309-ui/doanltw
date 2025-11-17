@@ -1,0 +1,72 @@
+﻿@model doanltw.Models.HOA.tb_Contact
+
+@{
+    ViewBag.Title = "ChiTiet";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<div style="max-width: 600px; margin: 30px auto; padding: 20px; border: 1px solid #ccc;">
+
+    <h2>
+        Chi tiết Yêu cầu Liên hệ
+    </h2>
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+        <tr>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: right;">
+                @Html.DisplayNameFor(m => m.IsRead)
+            </th>
+            <td style="border: 1px solid #ccc; padding: 8px; color: @(Model.IsRead == true ? "#28a745" : "#dc3545"); font-weight: bold;">
+                @(Model.IsRead == true ? "Đã xem" : "Chưa xem")
+            </td>
+        </tr>
+        <tr>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: right; width: 30%;">
+                @Html.DisplayNameFor(m => m.Id)
+            </th>
+            <td style="border: 1px solid #ccc; padding: 8px;">
+                @Html.DisplayFor(m => m.Id)
+            </td>
+        </tr>
+
+        <tr>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: right;">
+                @Html.DisplayNameFor(m => m.Name)
+            </th>
+            <td style="border: 1px solid #ccc; padding: 8px;">
+                @Html.DisplayFor(m => m.Name)
+            </td>
+        </tr>
+
+        <tr>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: right;">
+                @Html.DisplayNameFor(m => m.Email)
+            </th>
+            <td style="border: 1px solid #ccc; padding: 8px;">
+                @Html.DisplayFor(m => m.Email)
+            </td>
+        </tr>
+
+        <tr>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: right;">
+                @Html.DisplayNameFor(m => m.Website)
+            </th>
+            <td style="border: 1px solid #ccc; padding: 8px;">
+                @Html.DisplayFor(m => m.Website)
+            </td>
+        </tr>
+
+        <tr>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: right; vertical-align: top;">
+                @Html.DisplayNameFor(m => m.Message)
+            </th>
+            <td style="border: 1px solid #ccc; padding: 8px;">
+                @Html.DisplayFor(m => m.Message)
+            </td>
+        </tr>
+    </table>
+    @Html.ActionLink("<< Quay lại danh sách", "Index", null, new { @class = "btn btn-default" })
+
+
+
+</div>
+

@@ -1,0 +1,55 @@
+﻿@model IEnumerable<doanltw.Models.HOA.tb_Category>
+
+@{
+    ViewBag.Title = "DanhSachDanhMuc";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+
+<h2>Danh Sách Danh Mục</h2>
+<p>
+    @Html.ActionLink("Thêm Danh Mục Mới", "ThemMoiDanhMuc", null, new { @class = "btn btn-success" })
+</p>
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(m => m.Id)
+        </th>
+        <th>
+            @Html.DisplayNameFor(m => m.Title)
+        </th>
+        <th>
+            @Html.DisplayNameFor(m => m.Description)
+        </th>
+        <th>
+            @Html.DisplayNameFor(m => m.Position)
+        </th>
+        <th>Chức Năng</th>
+    </tr>
+
+    @foreach (var cate in Model)
+    {
+        <tr>
+            <td>
+                @cate.Id
+            </td>
+            <td>
+                @cate.Title
+            </td>
+            <td>
+                @cate.Description
+            </td>
+            <td>
+                @cate.Position
+            </td>
+            <td>
+                @Html.ActionLink("Sửa", "Sua", new { id = cate.Id }, new { @class = "btn btn-warning btn-sm" })
+                @Html.ActionLink("Xóa", "Xoa", new { id = cate.Id }, new { @class = "btn btn-danger btn-sm" })
+                @Html.ActionLink("Xem chi tiết", "ChiTiet", new { id = cate.Id }, new { @class = "btn btn-info btn-sm" })
+            </td>
+        </tr>
+    }
+</table>
+

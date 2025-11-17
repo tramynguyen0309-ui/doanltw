@@ -1,0 +1,126 @@
+﻿body {
+}
+.tit {
+    margin-bottom: 20px;
+    font-size: 30px;
+    color: #333;
+}
+
+.btn.gg-btn { 
+    border-radius: 3px;
+    background-color: #db4437;
+    width: 100%;
+    color: white;
+    cursor: pointer;
+    border: none;
+    font-size: 15px;
+    padding: 10px;
+}
+
+.box { 
+    font-family: "Times New Roman", Times, serif;
+    max-width: 400px;
+    margin: 30px auto;
+    border: 1px solid #ddd;
+    text-align: center;
+    border-radius: 5px;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+.grp input[type="tel"],
+.grp input[type="text"] {
+    font-size: 15px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    padding: 8px;
+    width: 100%;
+    border-radius: 3px;
+}
+
+.grp label { 
+    margin-bottom: 5px;
+    display: block;
+    font-weight: bold;
+}
+
+.btn.otp-x { 
+    padding: 10px;
+    width: 100%;
+    border-radius: 3px;
+    font-size: 15px;
+    cursor: pointer;
+    background-color: #4285f4;
+    color: white;
+    border: none;
+}
+
+.grp { 
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.btn.otp-g { 
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    width: 100%;
+    background-color: #4285f4;
+    padding: 10px;
+    color: white;
+    border-radius: 3px;
+}
+
+.div { 
+    font-size: 15px;
+    color: #777;
+    margin: 20px 0;
+}
+
+.opt.sdt .grp:last-child {
+    margin-top: 20px;
+}
+@media (max-width: 576px) {
+    .box { 
+        max-width: 95%;
+        margin: 15px auto;
+        padding: 15px;
+        border-radius: 0; 
+        border: none; 
+        box-shadow: none; 
+    }
+
+    .tit {
+       
+        font-size: 24px; 
+    }
+
+    .btn.gg-btn,
+    .grp input[type="tel"],
+    .grp input[type="text"],
+    .btn.otp-x,
+    .btn.otp-g {
+       
+        min-height: 44px;
+        padding: 12px 10px; 
+        font-size: 15px; 
+    }
+
+    .div {
+       
+        font-size: 13px;
+        margin: 10px 0;
+    }
+
+    .grp label {
+        font-size: 14px;
+    }
+}
+
+
+@media (min-width: 577px) and (max-width: 768px) {
+    .box {
+        max-width: 70%; 
+        margin: 40px auto;
+    }
+}

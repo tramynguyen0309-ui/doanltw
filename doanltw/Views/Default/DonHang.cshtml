@@ -1,0 +1,78 @@
+﻿
+@{
+    ViewBag.Title = "DonHang";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<link rel="stylesheet" href="~/Content/mycss/Donhang.css"/>
+<div  class="order-container">
+    <h1 class="order-heading">ĐẶT HÀNG NGAY</h1>
+    <form class="order-form" action="#" method="post">
+        <div class="form-group">
+            <label for="TenKH">Họ và tên:</label>
+            <input type="text" id="TenKH" name="TenKH" placeholder="Nhập họ và tên của bạn" required />
+        </div>
+        <div class="form-group">
+            <label for="SDT">Số điện thoại:</label>
+            <input type="tel" id="SDT" name="SDT" placeholder="Nhập số điện thoại" required />
+        </div>
+        <div class="form-group">
+            <label for="DiaChi">Địa chỉ giao hàng:</label>
+            <textarea id="DiaChi" name="DiaChi" rows="3" placeholder="Nhập địa chỉ nhận hàng" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="Email">Email:</label>
+            <input type="email" id="Email" name="Email" placeholder="Nhập email (nếu có)" />
+        </div>
+        <div class="form-group">
+            <label for="SanPham">Chọn sản phẩm:</label>
+            <select id="SanPham" name="SanPham" required>
+                <option value="">-- Chọn sản phẩm --</option>
+                <option value="Nồng Nàn Tình Yêu - 610,000VND">Nồng Nàn Tình Yêu - 610,000VND</option>
+                <option value="My Girl - 660,000VND">My Girl - 660,000VND</option>
+                <option value="Điều Hạnh Phúc - 910,000VND">Điều Hạnh Phúc - 910,000VND</option>
+                <option value="Caffeine - 530,000VND">Caffeine - 530,000VND</option>
+                <option value="Say Đắm - 560,000VND">Say Đắm - 560,000VND</option>
+                <option value="Thanh Xuân - 770,000VND">Thanh Xuân - 770,000VND</option>
+                <option value="Lucky - 360,000VND">Lucky - 360,000VND</option>
+                <option value="Ban Mai - 630,000VND">Ban Mai - 630,000VND</option>
+
+                <option value="Little Love - 590,000VND">Little Love - 590,000VND</option>
+                <option value="Ánh Sao - 690,000VND">Ánh Sao - 690,000VND</option>
+                <option value="Missing You - 490,000VND">Missing You - 490,000VND</option>
+                <option value="Bó Hoa Bright Pink - 590,000VND">Bó Hoa Bright Pink - 590,000VND</option>
+
+                <option value="Giỏ Hoa Ngày Rực Rỡ - 500,000VND">Giỏ Hoa Ngày Rực Rỡ - 500,000VND</option>
+                <option value="Quyến Rũ - 590,000VND">Quyến Rũ - 590,000VND</option>
+                <option value="Red rose - 490,000VND">Red rose - 490,000VND</option>
+                <option value="Luôn Bên Em - 490,000VND">Luôn Bên Em - 490,000VND</option>
+                <option value="Màu Tình Yêu - 790,000VND">Màu Tình Yêu - 790,000VND</option>
+                <option value="Elegant - 450,000VND">Elegant - 450,000VND</option>
+                <option value="Hương Nắng Mai - 440,000VND">Hương Nắng Mai - 440,000VND</option>
+                <option value="Lan Tỏa Ước Mơ - 490,000VND">Lan Tỏa Ước Mơ - 490,000VND</option>
+
+                <option value="Kệ Hoa Khai Trương Nhiệt Huyết - 1,540,000VND">Kệ Hoa Khai Trương Nhiệt Huyết - 1,540,000VND</option>
+                <option value="Hoa Khai Trương Cát Tường - 1,010,000VND">Hoa Khai Trương Cát Tường - 1,010,000VND</option>
+                <option value="Kệ Hoa Khai Trương Trang Trọng - 1,250,000VND">Kệ Hoa Khai Trương Trang Trọng - 1,250,000VND</option>
+                <option value="Hoa Khai Trương Vang Danh - 1,280,000VND">Hoa Khai Trương Vang Danh - 1,280,000VND</option>
+
+                <option value="Chậu Lan Hồ Điệp Tết - Phát Tài - 1,720,000VND">Chậu Lan Hồ Điệp Tết - Phát Tài - 1,720,000VND</option>
+                <option value="Chậu Lan Hồ Điệp - Sung Túc - 12,780,000VND">Chậu Lan Hồ Điệp - Sung Túc - 12,780,000VND</option>
+                <option value="Chậu Lan Hồ Điệp - 011 - 3,140,000VND">Chậu Lan Hồ Điệp - 011 - 3,140,000VND</option>
+                <option value="Chậu Lan Hồ Điệp 047 - 4,560,000VND">Chậu Lan Hồ Điệp 047 - 4,560,000VND</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="SoLuong">Số lượng:</label>
+            <input type="number" id="SoLuong" name="SoLuong" value="1" min="1" />
+        </div>
+        <div class="form-group">
+            <label for="GhiChu">Ghi chú:</label>
+            <textarea id="GhiChu" name="GhiChu" rows="3" placeholder="Ghi chú thêm (nếu có)"></textarea>
+        </div>
+        <div class="form-group submit">
+            <a href="Xacnhan" class="submit-btn">Gửi đơn hàng</a>
+        </div>
+    </form>
+</div>
+
+

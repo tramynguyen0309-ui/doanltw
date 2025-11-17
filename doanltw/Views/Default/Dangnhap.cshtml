@@ -1,0 +1,42 @@
+﻿
+@{
+    ViewBag.Title = "Dangnhap";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+<link rel="stylesheet" href="~/Content/mycss/Dangnhap.css"/>
+<<div class="box">
+    <h1 class="tit">Đăng Nhập / Đăng Ký</h1>
+
+    <div class="opt gg">
+        <button class="btn gg-btn">
+            <i class="fab fa-google"></i>
+            Đăng nhập bằng Google (Gmail)
+        </button>
+    </div>
+
+    <div class="div">
+        <span class="div-txt">Hoặc</span>
+    </div>
+
+    <div class="opt sdt">
+
+        <div class="grp">
+            <label for="SDT-login">Số điện thoại</label>
+            <input type="tel" id="SDT-login" name="SDT" placeholder="Nhập số điện thoại" required />
+        </div>
+
+        <div class="grp">
+            <button type="button" class="btn otp-g">Gửi mã xác thực (OTP)</button>
+        </div>
+
+        <div class="grp otp-h" style="display:none;">
+            <label for="OTP">Mã xác thực (OTP)</label>
+            <input type="text" id="OTP" name="OTP" placeholder="Nhập mã OTP" maxlength="6" />
+        </div>
+
+        <div class="grp">
+            <button type="button" class="btn otp-x" disabled>Xác nhận Đăng nhập</button>
+        </div>
+
+    </div>
+</div>

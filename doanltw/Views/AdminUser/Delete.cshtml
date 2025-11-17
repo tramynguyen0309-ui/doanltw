@@ -1,0 +1,38 @@
+﻿@model doanltw.Models.HOA.tb_AdminUser
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<h2>Xác nhận Xóa Tài khoản Admin</h2>
+<h3 class="text-danger">Bạn có chắc chắn muốn xóa tài khoản này không?</h3>
+<hr />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div>
+        <table class="table">
+
+            <tr>
+                <th style="width: 250px;">@Html.DisplayNameFor(model => model.AdminId)</th>
+                <td>@Html.DisplayFor(model => model.AdminId)</td>
+            </tr>
+
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Username)</th>
+                <td>@Html.DisplayFor(model => model.Username)</td>
+            </tr>
+
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Role)</th>
+                <td>@Html.DisplayFor(model => model.Role)</td>
+            </tr>
+        </table>
+    </div>
+    <div class="form-actions no-color" style="padding-top: 20px;">
+        <input type="submit" value="Xác nhận Xóa" class="btn btn-danger" />
+        @Html.ActionLink("Hủy và Quay lại danh sách", "Index", null, new { @class = "btn btn-default" })
+    </div>
+}
+

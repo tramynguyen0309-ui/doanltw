@@ -1,0 +1,60 @@
+﻿@model IEnumerable<doanltw.Models.HOA.tb_Sale>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutMaster.cshtml";
+}
+
+<h2>Danh sách Sale</h2>
+
+<p>
+    @Html.ActionLink( "Thêm mới Sale", "Create")
+</p>
+<table class="table" style="width: 100%; border-collapse: collapse; margin-bottom: 20px">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Id)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Title)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Quantity)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Description)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Detail)
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td style="padding: 10px 15px; border: 1px solid #ddd;">
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td style="padding: 10px 15px; border: 1px solid #ddd;">
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td style="padding: 10px 15px; border: 1px solid #ddd;">
+                @Html.DisplayFor(modelItem => item.Quantity)
+            </td>
+            <td style="padding: 10px 15px; border: 1px solid #ddd;">
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td style="padding: 10px 15px; border: 1px solid #ddd;">
+                @Html.DisplayFor(modelItem => item.Detail)
+            </td>
+            <td style="padding: 10px 15px; border: 1px solid #ddd;">
+                @Html.ActionLink("Sửa", "Sua", new { id = item.Id }) |
+
+                @Html.ActionLink("Chi tiết", "ChiTiet", new { id = item.Id }) |
+
+                @Html.ActionLink("Xóa", "Xoa", new { id = item.Id })
+            </td>
+        </tr>
+    }
+    </table>
+
